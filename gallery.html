@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="View our facility and treatment gallery at Mano Physiotherapy Rehabilitation Centre in Surampatti, Erode.">
+    <title>Gallery | Mano Physiotherapy</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--gray-200);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-base);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform var(--transition-base);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: var(--radius-lg);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: white;
+            color: var(--gray-900);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.1);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: var(--gray-900);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .lightbox-nav:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: 2rem;
+        }
+
+        .lightbox-next {
+            right: 2rem;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: var(--gradient-soft);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🏥</div>
+                <span>Mano Physio</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="treatments.html" class="nav-link">Treatments</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a></li>
+            </ul>
+
+            <button class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 40vh; padding-top: 120px;">
+        <div class="container">
+            <div class="text-center">
+                <h1>Our <span class="text-gradient">Gallery</span></h1>
+                <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto;">Take a virtual tour of our modern
+                    facility and see our expert team in action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Facility</p>
+                <h2 class="section-title">Our Modern Treatment Center</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🏥</div>
+                    <div class="gallery-overlay">
+                        <h3>Reception Area</h3>
+                        <p>Welcoming and comfortable waiting area</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">💪</div>
+                    <div class="gallery-overlay">
+                        <h3>Exercise Room</h3>
+                        <p>Fully equipped exercise and rehabilitation area</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🛏️</div>
+                    <div class="gallery-overlay">
+                        <h3>Treatment Rooms</h3>
+                        <p>Private treatment rooms with modern equipment</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">⚡</div>
+                    <div class="gallery-overlay">
+                        <h3>Electrotherapy Equipment</h3>
+                        <p>Advanced electrotherapy and ultrasound machines</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🏋️</div>
+                    <div class="gallery-overlay">
+                        <h3>Gym Equipment</h3>
+                        <p>State-of-the-art rehabilitation equipment</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🧘</div>
+                    <div class="gallery-overlay">
+                        <h3>Therapy Area</h3>
+                        <p>Spacious area for therapeutic exercises</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team in Action -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Team</p>
+                <h2 class="section-title">Our Experts at Work</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">👨‍⚕️</div>
+                    <div class="gallery-overlay">
+                        <h3>Manual Therapy Session</h3>
+                        <p>Expert hands-on treatment techniques</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🤝</div>
+                    <div class="gallery-overlay">
+                        <h3>Patient Consultation</h3>
+                        <p>Personalized treatment planning</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🏃</div>
+                    <div class="gallery-overlay">
+                        <h3>Gait Training</h3>
+                        <p>Walking and balance rehabilitation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">💆</div>
+                    <div class="gallery-overlay">
+                        <h3>Therapeutic Massage</h3>
+                        <p>Soft tissue mobilization techniques</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🎯</div>
+                    <div class="gallery-overlay">
+                        <h3>Exercise Therapy</h3>
+                        <p>Guided therapeutic exercises</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🌟</div>
+                    <div class="gallery-overlay">
+                        <h3>Success Stories</h3>
+                        <p>Celebrating patient recovery milestones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="card"
+                style="background: var(--gradient-primary); color: white; text-align: center; padding: 3rem;">
+                <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Visit Us in Person</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem; margin-bottom: 2rem;">Experience our
+                    world-class facility and meet our expert team. Schedule a visit today!</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="appointment.html" class="btn btn-lg"
+                        style="background: white; color: var(--primary-color);">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </a>
+                    <a href="contact.html" class="btn btn-lg btn-outline" style="border-color: white; color: white;">
+                        <i class="fas fa-map-marker-alt"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <img id="lightbox-img" src="" alt="Gallery Image">
+        <div class="lightbox-nav lightbox-next" onclick="changeImage(1)">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mano Physiotherapy</h3>
+                    <p>Your trusted partner in physiotherapy and rehabilitation.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="treatments.html" class="footer-link">Treatments</a>
+                        <a href="gallery.html" class="footer-link">Gallery</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <div class="footer-links">
+                        <a href="services.html#sports" class="footer-link">Sports Injury Rehab</a>
+                        <a href="services.html#surgery" class="footer-link">Post-Surgery Rehab</a>
+                        <a href="services.html#pain" class="footer-link">Pain Management</a>
+                        <a href="services.html#home" class="footer-link">Home Visit Physio</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <p style="color: var(--gray-400);">Surampatti, Erode<br>Tamil Nadu, India</p>
+                        <a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone"></i> +91 98765 43210</a>
+                        <a href="mailto:info@manophysio.com" class="footer-link"><i class="fas fa-envelope"></i>
+                            info@manophysio.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mano Physiotherapy Rehabilitation Centre. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/919876543210" class="fab fab-whatsapp" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919876543210" class="fab fab-call" title="Call Now">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

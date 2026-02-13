@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Book your physiotherapy appointment online at Mano Physiotherapy Rehabilitation Centre, Surampatti, Erode.">
+    <title>Book Appointment | Mano Physiotherapy</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🏥</div>
+                <span>Mano Physio</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="treatments.html" class="nav-link">Treatments</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a></li>
+            </ul>
+
+            <button class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 40vh; padding-top: 120px;">
+        <div class="container">
+            <div class="text-center">
+                <h1>Book Your <span class="text-gradient">Appointment</span></h1>
+                <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto;">Schedule your physiotherapy session
+                    with our expert team. We're here to help you on your recovery journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2" style="gap: 3rem;">
+                <!-- Appointment Form -->
+                <div class="card">
+                    <h2 style="margin-bottom: 1.5rem;">Schedule Your Visit</h2>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" name="name" required
+                                placeholder="Enter your full name">
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-input" name="phone" required
+                                    placeholder="+91 98765 43210">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" name="email" placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Date *</label>
+                                <input type="date" class="form-input" name="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time *</label>
+                                <select class="form-select" name="time" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="18:00">06:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Service Required *</label>
+                            <select class="form-select" name="service" required>
+                                <option value="">Select service</option>
+                                <option value="sports">Sports Injury Rehabilitation</option>
+                                <option value="surgery">Post-Surgery Rehabilitation</option>
+                                <option value="pain">Pain Management</option>
+                                <option value="stroke">Stroke Rehabilitation</option>
+                                <option value="orthopedic">Orthopedic Rehabilitation</option>
+                                <option value="neurological">Neurological Rehabilitation</option>
+                                <option value="home">Home Visit Physiotherapy</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Describe Your Condition</label>
+                            <textarea class="form-textarea" name="message"
+                                placeholder="Please describe your symptoms or condition..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" required>
+                                <span>I agree to the terms and conditions</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Sidebar -->
+                <div>
+                    <div class="card" style="background: var(--gradient-primary); color: white; margin-bottom: 1.5rem;">
+                        <h3 style="color: white; margin-bottom: 1rem;">Quick Contact</h3>
+                        <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">Prefer to book over the phone?
+                            Call us directly!</p>
+                        <a href="tel:+919876543210" class="btn btn-lg"
+                            style="background: white; color: var(--primary-color); width: 100%; margin-bottom: 1rem;">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/919876543210" class="btn btn-lg"
+                            style="background: #25D366; color: white; width: 100%;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-clock"></i> Opening Hours</h3>
+                        <div style="margin-top: 1rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600;">Monday - Friday</span>
+                                <span>9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600;">Saturday</span>
+                                <span>9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.75rem 0;">
+                                <span style="font-weight: 600;">Sunday</span>
+                                <span>9:00 AM - 2:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <h3><i class="fas fa-info-circle"></i> What to Bring</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding: 0.5rem 0; color: var(--gray-700);"><i class="fas fa-check"
+                                    style="color: var(--success-color); margin-right: 0.5rem;"></i> Medical reports (if
+                                any)</li>
+                            <li style="padding: 0.5rem 0; color: var(--gray-700);"><i class="fas fa-check"
+                                    style="color: var(--success-color); margin-right: 0.5rem;"></i> Previous
+                                prescriptions</li>
+                            <li style="padding: 0.5rem 0; color: var(--gray-700);"><i class="fas fa-check"
+                                    style="color: var(--success-color); margin-right: 0.5rem;"></i> Comfortable clothing
+                            </li>
+                            <li style="padding: 0.5rem 0; color: var(--gray-700);"><i class="fas fa-check"
+                                    style="color: var(--success-color); margin-right: 0.5rem;"></i> Valid ID proof</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Book With Us -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Book With Us?</h2>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                    <h3 class="card-title">Quick Booking</h3>
+                    <p class="card-text">Easy online booking process in just a few clicks</p>
+                </div>
+
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍⚕️</div>
+                    <h3 class="card-title">Expert Care</h3>
+                    <p class="card-text">Certified physiotherapists with years of experience</p>
+                </div>
+
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏥</div>
+                    <h3 class="card-title">Modern Facility</h3>
+                    <p class="card-text">State-of-the-art equipment and comfortable environment</p>
+                </div>
+
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💯</div>
+                    <h3 class="card-title">Proven Results</h3>
+                    <p class="card-text">98% patient satisfaction rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mano Physiotherapy</h3>
+                    <p>Your trusted partner in physiotherapy and rehabilitation.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="treatments.html" class="footer-link">Treatments</a>
+                        <a href="gallery.html" class="footer-link">Gallery</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <div class="footer-links">
+                        <a href="services.html#sports" class="footer-link">Sports Injury Rehab</a>
+                        <a href="services.html#surgery" class="footer-link">Post-Surgery Rehab</a>
+                        <a href="services.html#pain" class="footer-link">Pain Management</a>
+                        <a href="services.html#home" class="footer-link">Home Visit Physio</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <p style="color: var(--gray-400);">Surampatti, Erode<br>Tamil Nadu, India</p>
+                        <a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone"></i> +91 98765 43210</a>
+                        <a href="mailto:info@manophysio.com" class="footer-link"><i class="fas fa-envelope"></i>
+                            info@manophysio.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mano Physiotherapy Rehabilitation Centre. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/919876543210" class="fab fab-whatsapp" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919876543210" class="fab fab-call" title="Call Now">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
